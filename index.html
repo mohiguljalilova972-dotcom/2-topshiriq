@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 & MetaMask Loyihasi</title>
+    <meta name="description" content="Localhostni Metamaskka ulash va qabul qilingan ABI bilan contract obyektini yaratish">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/web3/1.10.0/web3.min.js"></script>
+</head>
+<body>
+    <div class="glass-container">
+        <h1>Web3 DApp</h1>
+        <p class="subtitle">Smart-kontraktlar bilan integratsiya namunasi</p>
+        
+        <div class="card status-card">
+            <div id="connection-status" class="status-dot disconnected"></div>
+            <span id="account-display">Hamyon ulanmagan</span>
+            <button id="connect-btn" class="btn primary-btn">MetaMask'ni Ulash</button>
+        </div>
+
+        <div id="contract-section" class="card hidden">
+            <h2>Smart Kontrakt Amallari</h2>
+            
+            <div class="action-group">
+                <h3>Ma'lumotni O'qish (View function)</h3>
+                <p class="helper-text">Kontraktdagi 'get()' metodini chaqiradi va natijani konsolga chiqaradi.</p>
+                <button id="read-btn" class="btn secondary-btn">O'qish</button>
+                <div id="read-result" class="result-box">Natija bu yerda ko'rinadi</div>
+            </div>
+
+            <div class="action-group">
+                <h3>Ma'lumotni Yozish (Send function)</h3>
+                <p class="helper-text">Kontraktga tranzaksiya yuborish 'set(uint256)'.</p>
+                <input type="number" id="write-val" placeholder="Yangi qiymat kiriting..." class="input-field">
+                
+                <div class="gas-settings">
+                    <label>
+                        Gas Limit:
+                        <input type="number" id="gas-limit" value="300000" class="input-field small-input">
+                    </label>
+                    <label>
+                        Gas Price (Gwei):
+                        <input type="number" id="gas-price" value="20" class="input-field small-input">
+                    </label>
+                </div>
+                
+                <button id="write-btn" class="btn primary-btn">Tranzaksiya Yuborish</button>
+            </div>
+        </div>
+
+        <div id="error-box" class="error-box hidden"></div>
+    </div>
+    
+    <script src="abi.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
